@@ -95,7 +95,7 @@ sudo apt update
 sudo apt install -y fish
 
 print_info 'Changing the default shell to fish...'
-sudo chsh -s "$(which fish)" "$(whoami)"
+sudo chsh -s "$(command -v fish)" "$(whoami)"
 
 print_info 'Installing Oh My Posh...'
 curl -s https://ohmyposh.dev/install.sh | bash -s
@@ -140,7 +140,9 @@ cp "$SRC_SSH_PUBLIC_KEY" "$DEST_SSH_DIR/id_ed25519.pub"
 chmod 644 "$DEST_SSH_DIR/id_ed25519.pub"
 # Add GitHub's SSH key to `known_hosts`.
 SSH_KNOWN_HOSTS="$DEST_SSH_DIR/known_hosts"
-ssh-keyscan -t ed25519 github.com >>"$SSH_KNOWN_HOSTS"
+if ! ssh-keygen -F github.com -f "$SSH_KNOWN_HOSTS" >/dev/null 2>&1; then
+	ssh-keyscan -t ed25519 github.com >>"$SSH_KNOWN_HOSTS"
+fi
 chmod 644 "$SSH_KNOWN_HOSTS"
 
 print_info 'Copying Fish shell configuration...'
@@ -155,7 +157,9 @@ done
 print_info 'Copying WSL configuration...'
 sudo cp "$CONFIG_PATH/wsl/wsl.conf" /etc/wsl.conf
 
-# `wsl.conf` disables Windows PATH injection for stability reasons.
+# The initial run uses Windows PATH injection to locate these commands.
+# Reruns keep existing links. To recreate a missing link after restart, temporarily enable
+# `appendWindowsPath` in `/etc/wsl.conf`, restart WSL, and rerun this script.
 print_info 'Adding Windows binaries to PATH...'
 LOCAL_BIN_DIR="$HOME/.local/bin"
 mkdir -p "$LOCAL_BIN_DIR"
@@ -165,7 +169,19 @@ WINDOWS_BINARIES=(
 	'explorer.exe'
 )
 for windows_binary in "${WINDOWS_BINARIES[@]}"; do
-	ln -s "$(which "$windows_binary")" "$LOCAL_BIN_DIR/$windows_binary"
+	windows_binary_link="$LOCAL_BIN_DIR/$windows_binary"
+
+	if [[ -L "$windows_binary_link" ]]; then
+		continue
+	fi
+
+	if ! windows_binary_source="$(command -v "$windows_binary")"; then
+		print_error "Cannot link '$windows_binary': it was not found on PATH. Enable Windows PATH ' \
+			'injection and retry."
+		exit 1
+	fi
+
+	ln -sfn "$windows_binary_source" "$windows_binary_link"
 done
 
 # This is needed to access Windows user profile paths from WSL.
