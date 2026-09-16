@@ -1,29 +1,29 @@
 {
 	"author": "Sebastián Altamirano",
 	"devDependencies": {
-		"@eslint/js": "^9.39.2",
+		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^2.1.0",
-		"@eslint/markdown": "^7.5.1",
+		"@eslint/markdown": "^8.0.3",
 		"@tsconfig/strictest": "^2.0.8",
 		"@types/node": "^24.10.4",
-		"doctoc": "^2.3.0",
-		"eslint": "^9.39.2",
+		"doctoc": "^2.5.0",
+		"eslint": "^10.10.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-yml": "^3.8.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^16.2.7",
-		"prettier": "3.7.4",
-		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.50.1"
+		"lint-staged": "^17.5.1",
+		"prettier": "3.9.6",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.70.0"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": ">=10.0.0"
+			"version": ">=12.0.0"
 		},
 		"runtime": {
 			"name": "node",
-			"version": "^24.12.0"
+			"version": "^24.21.0"
 		}
 	},
 	"license": "MIT",
