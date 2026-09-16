@@ -4,6 +4,7 @@
 	"accessibility.underlineLinks": true,
 
 	"chat.editRequests": "hover",
+	"chat.titleBar.openInAgentsWindow.enabled": false,
 	"chat.viewSessions.orientation": "stacked",
 
 	"debug.breakpointsView.presentation": "tree",
@@ -54,6 +55,8 @@
 
 	"remote.autoForwardPortsSource": "hybrid",
 
+	"scm.repositories.explorer": true,
+	"scm.repositories.selectionMode": "single",
 	"scm.repositories.sortOrder": "name",
 
 	"search.exclude": {
@@ -79,6 +82,7 @@
 	"workbench.editorAssociations": {
 		"*.svg": "default"
 	},
+	"workbench.layoutControl.enabled": false,
 	"workbench.preferredDarkColorTheme": "GitHub Dark Dimmed",
 	"workbench.preferredLightColorTheme": "GitHub Light Default",
 	"workbench.settings.editor": "json",
