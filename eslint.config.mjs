@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import json from "@eslint/json";
 import markdown from "@eslint/markdown";
 import prettier from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
@@ -14,6 +15,18 @@ export default defineConfig([
 			"markdown/no-duplicate-headings": "error",
 			"markdown/no-html": "error",
 		},
+	},
+	{
+		extends: ["json/recommended"],
+		files: ["**/*.json"],
+		language: "json/json",
+		plugins: { json },
+	},
+	{
+		extends: ["json/recommended"],
+		files: ["**/*.jsonc", ".vscode/**/*.json", "config/{vscode,wt}/**/*.json"],
+		language: "json/jsonc",
+		plugins: { json },
 	},
 	{
 		extends: ["js/recommended", "ts/strictTypeChecked", "ts/stylisticTypeChecked"],
