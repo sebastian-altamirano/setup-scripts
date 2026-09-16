@@ -7,6 +7,8 @@
 	"editor.formatOnSave": true,
 	"editor.insertSpaces": false,
 
+	"eslint.validate": ["javascript", "typescript", "json", "jsonc", "yaml", "markdown"],
+
 	"files.associations": {
 		"**/config/ssh/config": "ssh_config",
 		"**/config/vscode/*.json": "jsonc"

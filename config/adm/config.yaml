@@ -37,9 +37,7 @@ ColorFilterSwitch:
     Component: {}
 CursorSwitch:
     Enabled: false
-    Component:
-        CursorsLight:
-        CursorsDark:
+    Component: {}
 Sunrise: 2025-10-26T07:00:00.0000000
 Sunset: 2025-10-26T20:00:00.0000000
 Location:
@@ -53,6 +51,7 @@ Location:
 Tunable:
     BatterySliderDefaultValue: 25
     DwmRefreshViaColorization: false
+    DwmRefreshViaColorizationDelay: 2500
     UseLogonTask: false
     Debug: false
     Trace: false
@@ -77,12 +76,6 @@ AutoSwitchNotify:
     GracePeriodMinutes: 5
 Hotkeys:
     Enabled: false
-    ForceLight:
-    ForceDark:
-    NoForce:
-    ToggleTheme:
-    TogglePostpone:
-    ToggleAutoThemeSwitch:
 IdleChecker:
     Enabled: false
     Threshold: 5
@@ -92,9 +85,7 @@ WallpaperSwitch:
         TypeLight: Individual
         TypeDark: Individual
         Position: Fill
-        GlobalWallpaper:
-            Light:
-            Dark:
+        GlobalWallpaper: {}
         SolidColors:
             Light: "#FFFFFF"
             Dark: "#000000"
@@ -105,7 +96,7 @@ Updater:
     Silent: false
     DaysBetweenUpdateCheck: 7
     CheckOnStart: false
-    VersionQueryUrl:
-    DownloadBaseUrl:
-    ZipCustomUrl:
-    HashCustomUrl:
+AmbientLight:
+    DarkThreshold: 40
+    LightThreshold: 80
+    DebounceDelayMs: 10000
