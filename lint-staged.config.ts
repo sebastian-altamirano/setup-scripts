@@ -11,7 +11,7 @@ function formatPathsForPowerShell(filePaths: readonly string[]): string {
 const config: Configuration = {
 	"*.bash": ["shfmt -w", "shellcheck"],
 	"*.fish": "fish_indent -w",
-	"*.{json,jsonc}": "prettier --write",
+	"*.{json,jsonc}": ["prettier --write", "eslint --fix"],
 	"*.md": [
 		"doctoc --github --minlevel 2 --title '## Table of Contents' --update-only",
 		"prettier --write",
@@ -24,6 +24,7 @@ const config: Configuration = {
 	],
 	"*.psd1": (filePaths) =>
 		`pwsh -Command 'scripts/code-quality.ps1' -Action lint -Type powershell -Path ${formatPathsForPowerShell(filePaths)}`,
+	"*.{yaml,yml}": ["prettier --write", "eslint --fix"],
 };
 
 export default config;
