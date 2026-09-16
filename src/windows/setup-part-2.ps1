@@ -236,6 +236,9 @@ try {
 	wsl --install -d $wslDistroName --no-launch
 	Assert-LastExitCode "Installing WSL distribution '$wslDistroName'"
 	Write-InfoMsg "The $wslDistroName installer will prompt you to create a user and set a password."
+	# `wsl -d` opens a shell after the initial user setup, so this script waits until the shell is
+	# closed. The Ubuntu launcher runs the setup and exits instead:
+	# https://github.com/microsoft/WSL/issues/10386
 	ubuntu.exe install
 	Assert-LastExitCode "Initializing WSL distribution '$wslDistroName'"
 
