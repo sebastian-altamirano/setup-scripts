@@ -133,20 +133,20 @@ try {
 		Assert-LastExitCode "Installing WinGet package '$package'"
 	}
 
+	# Refresh PATH so command-line tools installed through WinGet are available.
+	$env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + `
+		[System.Environment]::GetEnvironmentVariable("Path", "User")
+
 	Write-InfoMsg 'Installing Chocolatey packages...'
-	$chocoExecutable = Join-Path $env:ProgramData 'chocolatey\bin\choco.exe'
 	$chocoInstallPackages = @(
 		'equalizerapo'
 	)
 	foreach ($package in $chocoInstallPackages) {
-		& $chocoExecutable install $package --yes
+		choco install $package --yes
 		Assert-LastExitCode "Installing Chocolatey package '$package'"
 	}
 
 	Write-InfoMsg 'Installing fonts...'
-	# Refresh PATH to ensure `oh-my-posh` is available.
-	$env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + `
-		[System.Environment]::GetEnvironmentVariable("Path", "User")
 	oh-my-posh font install monaspace
 	Assert-LastExitCode 'Installing the Monaspace font with Oh My Posh'
 
