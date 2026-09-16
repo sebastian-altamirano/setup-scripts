@@ -138,10 +138,17 @@ cp "$SRC_SSH_PRIVATE_KEY" "$DEST_SSH_DIR/id_ed25519"
 chmod 600 "$DEST_SSH_DIR/id_ed25519"
 cp "$SRC_SSH_PUBLIC_KEY" "$DEST_SSH_DIR/id_ed25519.pub"
 chmod 644 "$DEST_SSH_DIR/id_ed25519.pub"
-# Add GitHub's SSH key to `known_hosts`.
+# Add GitHub's verified ed25519 SSH key to `known_hosts`.
+# Source: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
 SSH_KNOWN_HOSTS="$DEST_SSH_DIR/known_hosts"
 if ! ssh-keygen -F github.com -f "$SSH_KNOWN_HOSTS" >/dev/null 2>&1; then
-	ssh-keyscan -t ed25519 github.com >>"$SSH_KNOWN_HOSTS"
+	GITHUB_ED25519_HOST_KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl'
+	if ! scanned_github_host_key="$(ssh-keyscan -t ed25519 github.com 2>/dev/null)" ||
+		[[ "$scanned_github_host_key" != "github.com $GITHUB_ED25519_HOST_KEY" ]]; then
+		print_error "The scanned GitHub SSH host key does not match GitHub's published ed25519 key."
+		exit 1
+	fi
+	printf '%s\n' "$scanned_github_host_key" >>"$SSH_KNOWN_HOSTS"
 fi
 chmod 644 "$SSH_KNOWN_HOSTS"
 
