@@ -7,7 +7,7 @@
 	brm = branch -m
 	ci = commit
 	cia = commit --amend --date=now --no-edit
-	cie = commit --amend --date=now
+	cie = commit --amend
 	cim = commit -m
 	cl = clone
 	co = checkout
