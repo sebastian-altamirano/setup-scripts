@@ -110,7 +110,13 @@ fish --no-config -c "curl -sL $FISHER_INSTALLER | source; and fisher update"
 print_info 'Installing Node.js...'
 fish --no-config -c 'nvm install lts'
 fish --no-config -c 'set --universal nvm_default_version lts'
-fish --no-config -c 'nvm use lts; npm i -g npm; npm i -g pnpm'
+fish --no-config -c 'nvm use lts; npm i -g npm'
+
+print_info 'Installing pnpm...'
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+
+print_info 'Installing Codex CLI...'
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
 print_info "Installing VS Code extensions..."
 EXTENSIONS=(
