@@ -110,8 +110,6 @@ Some configurations cannot be automated. These settings are detailed below:
 
 ### Windows
 
-- Enable 'File name extensions' and 'Hidden items' in the File Explorer options.
-- Disable mouse acceleration.
 - Change the mouse pointer scheme to inverted.
 - Change the mouse pointer size to 3.
 - Increase the text size to 150%, but leave the scale at 100%.

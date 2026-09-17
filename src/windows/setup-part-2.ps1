@@ -231,6 +231,24 @@ try {
 	New-Item -ItemType Directory -Path $wtSettingsPath -Force | Out-Null
 	Copy-Item "$ConfigPath\wt\$wtSettingsName" "$wtSettingsPath\$wtSettingsName"
 
+	Write-InfoMsg 'Applying Windows user settings...'
+	$explorerAdvancedRegistryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+	$mouseRegistryPath = 'HKCU:\Control Panel\Mouse'
+
+	# Show file extensions and hidden items in File Explorer.
+	New-ItemProperty -Path $explorerAdvancedRegistryPath -Name 'HideFileExt' `
+		-PropertyType DWord -Value 0 -Force | Out-Null
+	New-ItemProperty -Path $explorerAdvancedRegistryPath -Name 'Hidden' `
+		-PropertyType DWord -Value 1 -Force | Out-Null
+
+	# Disable mouse acceleration.
+	New-ItemProperty -Path $mouseRegistryPath -Name 'MouseSpeed' `
+		-PropertyType String -Value '0' -Force | Out-Null
+	New-ItemProperty -Path $mouseRegistryPath -Name 'MouseThreshold1' `
+		-PropertyType String -Value '0' -Force | Out-Null
+	New-ItemProperty -Path $mouseRegistryPath -Name 'MouseThreshold2' `
+		-PropertyType String -Value '0' -Force | Out-Null
+
 	$wslDistroName = 'Ubuntu'
 	Write-InfoMsg "Installing $wslDistroName in WSL..."
 	wsl --install -d $wslDistroName --no-launch
