@@ -1,10 +1,50 @@
 {
 	"$help": "https://aka.ms/terminal-documentation",
 	"$schema": "https://aka.ms/terminal-profiles-schema",
+	"actions": [
+		{
+			"command": {
+				"action": "multipleActions",
+				"actions": [
+					{
+						"action": "splitPane",
+						"size": 0.5,
+						"split": "horizontal",
+						"splitMode": "duplicate"
+					},
+					{
+						"action": "splitPane",
+						"size": 0.5,
+						"split": "vertical",
+						"splitMode": "duplicate"
+					},
+					{
+						"action": "moveFocus",
+						"direction": "first"
+					},
+					{
+						"action": "splitPane",
+						"size": 0.5,
+						"split": "vertical",
+						"splitMode": "duplicate"
+					}
+				]
+			},
+			"id": "User.QuadPaneTab",
+			"name": "Split tab into 4 panels"
+		}
+	],
 	"defaultProfile": "{27482df6-af0c-5610-9885-2ec259cb268f}", // Ubuntu
 	"initialCols": 120,
 	"initialPosition": "0,674", // Bottom-left corner
 	"initialRows": 22,
+	"keybindings": [
+		{
+			"id": "User.QuadPaneTab",
+			"keys": "ctrl+alt+shift+n"
+		}
+	],
+	"launchMode": "maximized",
 	"profiles": {
 		"defaults": {
 			"antialiasingMode": "grayscale",
@@ -93,14 +133,14 @@
 		{
 			"name": "GitHub Dark Dimmed",
 			"tab": {
-				"background": "#1C2128",
+				"background": "#1C2128FF",
 				"iconStyle": "default",
 				"showCloseButton": "always",
-				"unfocusedBackground": "#22272E"
+				"unfocusedBackground": "#22272EFF"
 			},
 			"tabRow": {
-				"background": "#1C2128",
-				"unfocusedBackground": "#22272E"
+				"background": "#1C2128FF",
+				"unfocusedBackground": "#22272EFF"
 			},
 			"window": {
 				"applicationTheme": "dark",
@@ -113,14 +153,14 @@
 		{
 			"name": "GitHub Light",
 			"tab": {
-				"background": "#F6F8FA",
+				"background": "#F6F8FAFF",
 				"iconStyle": "default",
 				"showCloseButton": "always",
-				"unfocusedBackground": "#EAEEF2"
+				"unfocusedBackground": "#EAEEF2FF"
 			},
 			"tabRow": {
-				"background": "#F6F8FA",
-				"unfocusedBackground": "#EAEEF2"
+				"background": "#F6F8FAFF",
+				"unfocusedBackground": "#EAEEF2FF"
 			},
 			"window": {
 				"applicationTheme": "light",
